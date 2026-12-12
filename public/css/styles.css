@@ -11,6 +11,7 @@
   --teal: #1f6f6b;
   --line: #e4d8c8;
   --radius: 14px;
+  --menu-bg: #8a7d72;
 }
 
 *,
@@ -182,6 +183,51 @@ img {
   color: var(--orange-dark);
 }
 
+/*=========== ↓ Hamburger button: hidden on desktop ↓ ===========*/
+
+.nav__hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    background: transparent; 
+    cursor: pointer;
+}
+
+.page-features .nav__hamburger span,
+.page-pricing .nav__hamburger span,
+.page-about .nav__hamburger span,
+.page-contact .nav__hamburger span
+ {
+    background-color: #000;
+}
+
+.nav__hamburger span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #ffffff; 
+    border-radius: 2px;
+    transition: transform 200ms ease, opacity 200ms ease, background-color 200ms ease;
+}
+
+.nav__hamburger.open span:nth-child(1) {
+    transform: translateY(9.5px) rotate(45deg);
+}
+
+.nav__hamburger.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.nav__hamburger.open span:nth-child(3) {
+    transform: translateY(-9.5px) rotate(-45deg);
+}
+
+/*=========== Hamburger button: END ===========*/
+
 .site-header--home {
   background: var(--ink);
   border-bottom: 0;
@@ -197,7 +243,7 @@ img {
 }
 
 .site-header--home .container {
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
 }
 
 .site-header--home nav {
@@ -205,8 +251,8 @@ img {
 }
 
 .site-header--home .nav-links {
-  flex-wrap: nowrap;
-  gap: 0;
+  flex-wrap: wrap;
+  gap: 8px; 
 }
 
 .site-header--home .nav-links li {
@@ -216,7 +262,7 @@ img {
 .site-header--home .nav-links a {
   display: block;
   padding: 0 14px;
-  white-space: nowrap;
+  /* white-space: nowrap; */
 }
 
 .site-header--home .nav-links li:last-child {
@@ -258,8 +304,9 @@ img {
 }
 
 .hero-media {
-  width: 600px;
-  flex-shrink: 0;
+  width: auto;
+  flex: 0 1 600px;
+  min-width: 0;
 }
 
 .hero-image {
@@ -293,7 +340,7 @@ img {
   padding: 0;
   font-weight: 700;
   font-size: 18px;
-  color: #8a7d72;
+  color: var(--menu-bg);
 }
 
 /* Steps */
@@ -746,7 +793,14 @@ img {
   padding-top: 24px;
 }
 
+
+/*=========== ↓ Mobile Device Screen Optimization ↓ ===========*/
+
 @media (max-width: 768px) {
+  html {
+    width: 100%; 
+  }
+
   h1 {
     font-size: 40px;
   }
@@ -754,11 +808,50 @@ img {
   h2 {
     font-size: 30px;
   }
+  
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    text-align: center;
+    gap: 10px 28px;
+  }
+  
+  .hero-inner {
+    display: flex;
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+  
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+  }
+
+  .playbook-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-media {
+    flex: initial;
+  }
 
   .section {
     padding: 64px 0;
   }
-
+  
+  .section-intro {
+    text-align: center;
+    width: 100%;
+  }
+  
   .feature-row {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -778,25 +871,82 @@ img {
     gap: 40px;
   }
 
+  .footer-grid > div:nth-child(n + 2) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .footer-bottom {
+    text-align: center;
+  }
+}
+
+@media (max-width: 730px) {
+  nav {
+    position: static;
+  }
+
+  .nav-links {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    box-sizing: border-box;
+    padding: 120px 0 24px;
+    background-color: var(--menu-bg);
+    z-index: 100;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links.open {
+     display: flex;
+  }
+
+  .nav__hamburger {
+     display: flex;
+     position: fixed;
+     top: 28px;
+     right: 20px;
+     z-index: 101;
+  }
+
+  .site-header--home .nav-links .btn {
+     margin: 0;
+  }
+}
+
+@media (max-width: 560px) {
   .footer-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 480px) {
+  html {
+    width: 100%; 
+  }
   h1 {
     font-size: 34px;
   }
-
+  
+  .hero-actions {
+    flex-direction: column;
+  }
+  
   .card-grid {
     grid-template-columns: 1fr;
   }
-
+  
   .cta-body {
     padding: 32px 24px;
   }
-
-  .footer-grid {
-    grid-template-columns: 1fr;
+  
+  .site-footer .container {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
   }
 }
