@@ -22,7 +22,7 @@
 
 @font-face {
     font-family: 'Inter';
-    src: url('../fonts/Inter_18pt-Regular.woff2') format('truetype');
+    src: url('../fonts/Inter_18pt-Regular.woff2') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -30,7 +30,7 @@
 
 @font-face {
     font-family: 'Inter';
-    src: url('../fonts/Inter_18pt-Bold.woff2') format('truetype');
+    src: url('../fonts/Inter_18pt-Bold.woff2') format('woff2');
     font-weight: 700;
     font-style: normal;
     font-display: swap; 
@@ -893,11 +893,6 @@ img {
     justify-content: center;
   }
   
-  .section--sand .btn {
-    margin: 0 auto;
-    display: table;
-  }
-
   .contact-layout {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -970,10 +965,6 @@ img {
   
   .card-grid {
     grid-template-columns: 1fr;
-  }
-  
-  .cta-body {
-    padding: 32px 24px;
   }
   
   .site-footer .container {
