@@ -676,6 +676,13 @@ img {
 
 /* Contact */
 
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+}
+
 .contact-layout {
   display: grid;
   grid-template-columns: 3fr 2fr;
